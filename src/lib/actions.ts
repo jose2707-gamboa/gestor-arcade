@@ -224,7 +224,8 @@ export async function deleteStation(stationId: string) {
     revalidatePath("/dashboard/management");
 }
 
-export async function toggleTwoForOnePromotion(active: boolean) {
+export async function toggleTwoForOnePromotion(formData: FormData) {
+    const active = formData.get('active') === 'on';
     try {
         apiTogglePromotion("two_for_one", active);
     } catch (error) {

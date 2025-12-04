@@ -167,10 +167,7 @@ function PromotionsTab() {
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <form action={async (formData) => {
-                    "use server";
-                    await toggleTwoForOnePromotion(formData.get('active') === 'on');
-                }}>
+                <form action={toggleTwoForOnePromotion}>
                     <div className="flex items-center space-x-4">
                         <Switch name="active" id="promo-active" defaultChecked={twoForOne.active} />
                         <Label htmlFor="promo-active" className="flex-grow">
