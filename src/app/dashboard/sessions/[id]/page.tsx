@@ -28,6 +28,7 @@ import { Badge } from "@/components/ui/badge"
 import { PlusCircle, Trash2, Tag, Percent, Gamepad2, User, Calendar, Clock, DollarSign } from "lucide-react"
 import Link from "next/link"
 import { KindIcon } from "@/components/app/icons"
+import { es } from 'date-fns/locale';
 
 function AddItemForm({ sessionId, isClosed }: { sessionId: string, isClosed: boolean }) {
     const products = getProducts().filter(p => p.active);
@@ -38,10 +39,10 @@ function AddItemForm({ sessionId, isClosed }: { sessionId: string, isClosed: boo
     return (
         <form action={addSessionItemWithId} className="grid md:grid-cols-3 gap-4 items-end">
             <div className="grid gap-2">
-                <Label htmlFor="product_id">Product</Label>
+                <Label htmlFor="product_id">Producto</Label>
                 <Select name="product_id" required>
                     <SelectTrigger>
-                        <SelectValue placeholder="Select a product" />
+                        <SelectValue placeholder="Selecciona un producto" />
                     </SelectTrigger>
                     <SelectContent>
                         {products.map(product => (
@@ -51,11 +52,11 @@ function AddItemForm({ sessionId, isClosed }: { sessionId: string, isClosed: boo
                 </Select>
             </div>
             <div className="grid gap-2">
-                <Label htmlFor="quantity">Quantity</Label>
+                <Label htmlFor="quantity">Cantidad</Label>
                 <Input id="quantity" name="quantity" type="number" defaultValue={1} min="1" required />
             </div>
             <Button type="submit" className="w-full md:w-auto">
-                <PlusCircle className="mr-2 h-4 w-4" /> Add Item
+                <PlusCircle className="mr-2 h-4 w-4" /> Añadir Artículo
             </Button>
         </form>
     )
@@ -89,44 +90,44 @@ export default function SessionDetailPage({ params }: { params: { id: string } }
     const consumptionItems = session.items.filter(item => item.kind !== 'time')
 
     const sessionDetails = [
-        { icon: Gamepad2, label: "Station", value: session.station_name },
-        { icon: User, label: "Customer", value: session.customer },
-        { icon: Calendar, label: "Date", value: format(new Date(session.started_at), "MMM dd, yyyy") },
-        { icon: Clock, label: "Start Time", value: format(new Date(session.started_at), "h:mm a") },
+        { icon: Gamepad2, label: "Estación", value: session.station_name },
+        { icon: User, label: "Cliente", value: session.customer },
+        { icon: Calendar, label: "Fecha", value: format(new Date(session.started_at), "MMM dd, yyyy", { locale: es }) },
+        { icon: Clock, label: "Hora de Inicio", value: format(new Date(session.started_at), "h:mm a") },
     ]
 
     return (
         <>
-            <PageHeader title="Session Details">
+            <PageHeader title="Detalles de la Sesión">
                 <Button variant="outline" asChild>
-                    <Link href="/dashboard/sessions">Back to Sessions</Link>
+                    <Link href="/dashboard/sessions">Volver a Sesiones</Link>
                 </Button>
                 {session.status === 'ACTIVE' && (
                     <form action={closeSessionWithId}>
-                        <Button type="submit">Close Session</Button>
+                        <Button type="submit">Cerrar Sesión</Button>
                     </form>
                 )}
             </PageHeader>
             <div className="grid gap-6 md:grid-cols-3">
                 <div className="md:col-span-2 space-y-6">
-                    {session.status === 'ACTIVE' && <Card><CardHeader><CardTitle>Add Items</CardTitle></CardHeader><CardContent><AddItemForm sessionId={session.id} isClosed={session.status === 'CLOSED'} /></CardContent></Card>}
+                    {session.status === 'ACTIVE' && <Card><CardHeader><CardTitle>Añadir Artículos</CardTitle></CardHeader><CardContent><AddItemForm sessionId={session.id} isClosed={session.status === 'CLOSED'} /></CardContent></Card>}
 
                     <Card>
-                        <CardHeader><CardTitle>Session Bill</CardTitle></CardHeader>
+                        <CardHeader><CardTitle>Factura de la Sesión</CardTitle></CardHeader>
                         <CardContent>
                              <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead>Item</TableHead>
-                                        <TableHead>Quantity</TableHead>
+                                        <TableHead>Artículo</TableHead>
+                                        <TableHead>Cantidad</TableHead>
                                         <TableHead className="text-right">Total</TableHead>
-                                        <TableHead className="text-right">Actions</TableHead>
+                                        <TableHead className="text-right">Acciones</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
                                     {session.items.length === 0 && (
                                         <TableRow>
-                                            <TableCell colSpan={4} className="text-center text-muted-foreground">No items added yet.</TableCell>
+                                            <TableCell colSpan={4} className="text-center text-muted-foreground">No se han añadido artículos.</TableCell>
                                         </TableRow>
                                     )}
                                     {timeItems.map(item => (
@@ -162,7 +163,7 @@ export default function SessionDetailPage({ params }: { params: { id: string } }
                 <div className="space-y-6">
                     <Card>
                         <CardHeader>
-                            <CardTitle>Session Info</CardTitle>
+                            <CardTitle>Info de la Sesión</CardTitle>
                             <Badge className="w-fit" variant={session.status === 'ACTIVE' ? 'default' : 'secondary'}>{session.status}</Badge>
                         </CardHeader>
                         <CardContent className="space-y-3">
@@ -176,7 +177,7 @@ export default function SessionDetailPage({ params }: { params: { id: string } }
                              {session.ended_at && (
                                 <div className="flex items-center text-sm">
                                     <Clock className="h-4 w-4 mr-2 text-muted-foreground" />
-                                    <span className="font-medium mr-2">End Time:</span>
+                                    <span className="font-medium mr-2">Hora de Fin:</span>
                                     <span>{format(new Date(session.ended_at), "h:mm a")}</span>
                                 </div>
                             )}
@@ -184,26 +185,26 @@ export default function SessionDetailPage({ params }: { params: { id: string } }
                     </Card>
                     <Card>
                         <CardHeader>
-                            <CardTitle>Summary</CardTitle>
+                            <CardTitle>Resumen</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-2 text-sm">
                              <div className="flex justify-between">
-                                <span className="text-muted-foreground flex items-center gap-2"><Tag className="h-4 w-4"/>Time Subtotal</span>
+                                <span className="text-muted-foreground flex items-center gap-2"><Tag className="h-4 w-4"/>Subtotal Tiempo</span>
                                 <span>${session.total_time_amount.toFixed(2)}</span>
                             </div>
                             <div className="flex justify-between">
-                                <span className="text-muted-foreground flex items-center gap-2"><Tag className="h-4 w-4"/>Consumables Subtotal</span>
+                                <span className="text-muted-foreground flex items-center gap-2"><Tag className="h-4 w-4"/>Subtotal Consumibles</span>
                                 <span>${session.total_consumption_amount.toFixed(2)}</span>
                             </div>
                             <div className="flex justify-between text-destructive">
-                                <span className="flex items-center gap-2"><Percent className="h-4 w-4"/>Discounts</span>
+                                <span className="flex items-center gap-2"><Percent className="h-4 w-4"/>Descuentos</span>
                                 <span>-${session.discount_amount.toFixed(2)}</span>
                             </div>
                         </CardContent>
                         <Separator />
                         <CardFooter className="pt-4">
                             <div className="w-full flex justify-between font-bold text-lg">
-                                <span className="flex items-center gap-2"><DollarSign className="h-5 w-5"/>Total Payable</span>
+                                <span className="flex items-center gap-2"><DollarSign className="h-5 w-5"/>Total a Pagar</span>
                                 <span className="font-mono">${session.total_payable.toFixed(2)}</span>
                             </div>
                         </CardFooter>

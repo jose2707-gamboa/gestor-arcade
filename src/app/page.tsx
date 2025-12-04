@@ -16,32 +16,32 @@ export default function LoginPage() {
         <div className="mx-auto grid w-[350px] gap-6">
           <div className="grid gap-2 text-center">
             <Gamepad2 className="h-12 w-12 mx-auto" />
-            <h1 className="text-3xl font-bold font-headline">Arcade Manager</h1>
+            <h1 className="text-3xl font-bold font-headline">Gestor de Arcade</h1>
             <p className="text-balance text-muted-foreground">
-              Enter your email below to login to your account
+              Ingresa tu correo electrónico para iniciar sesión en tu cuenta
             </p>
           </div>
           <Card>
             <CardHeader>
-                <CardTitle className="text-2xl">Login</CardTitle>
+                <CardTitle className="text-2xl">Iniciar Sesión</CardTitle>
                 <CardDescription>
-                    Enter your email and password to access the dashboard.
+                    Ingresa tu correo y contraseña para acceder al panel.
                 </CardDescription>
             </CardHeader>
             <CardContent>
                 <div className="grid gap-4">
                     <div className="grid gap-2">
-                    <Label htmlFor="email">Email</Label>
+                    <Label htmlFor="email">Correo Electrónico</Label>
                     <Input id="email" type="email" placeholder="m@example.com" defaultValue="admin@example.com" required />
                     </div>
                     <div className="grid gap-2">
                     <div className="flex items-center">
-                        <Label htmlFor="password">Password</Label>
+                        <Label htmlFor="password">Contraseña</Label>
                     </div>
                     <Input id="password" type="password" required defaultValue="password" />
                     </div>
                     <Button type="submit" className="w-full" asChild>
-                        <Link href="/dashboard">Login</Link>
+                        <Link href="/dashboard">Iniciar Sesión</Link>
                     </Button>
                 </div>
             </CardContent>

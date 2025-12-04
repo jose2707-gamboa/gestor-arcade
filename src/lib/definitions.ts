@@ -19,7 +19,7 @@ export type Promotion = {
     name: string;
     type: 'two_for_one';
     applies_to_kind: Array<Product['kind']>;
-    days_of_week: number[]; // ISO 1=Lunes,…7=Domingo
+    days_of_week: number[]; // ISO 1=Monday,…7=Sunday
     active: boolean;
 };
 
@@ -188,7 +188,7 @@ export const createSession = (data: { station_id: string; customer?: string }) =
     const newSession: Session = {
         id: generateId('session'),
         station_id: data.station_id,
-        customer: data.customer || 'Guest',
+        customer: data.customer || 'Invitado',
         started_at: new Date(),
         ended_at: null,
         status: 'ACTIVE',
@@ -204,7 +204,7 @@ export const createSession = (data: { station_id: string; customer?: string }) =
 
 export const closeSession = (sessionId: string) => {
     const session = sessions.find(s => s.id === sessionId);
-    if (!session || session.status === 'CLOSED') throw new Error("Session not found or already closed");
+    if (!session || session.status === 'CLOSED') throw new Error("Sesión no encontrada o ya cerrada");
 
     recalculateSessionTotals(session);
     session.status = 'CLOSED';
@@ -224,7 +224,7 @@ export const deleteSession = (sessionId: string) => {
 export const addSessionItem = (sessionId: string, productId: string, quantity: number) => {
     const session = sessions.find(s => s.id === sessionId);
     const product = products.find(p => p.id === productId);
-    if (!session || !product) throw new Error("Session or Product not found");
+    if (!session || !product) throw new Error("Sesión o Producto no encontrado");
 
     const existingItem = session.items.find(item => item.product_id === productId);
     if (existingItem) {
@@ -248,9 +248,9 @@ export const addSessionItem = (sessionId: string, productId: string, quantity: n
 
 export const updateSessionItem = (sessionId: string, itemId: string, newQuantity: number) => {
     const session = sessions.find(s => s.id === sessionId);
-    if (!session) throw new Error("Session not found");
+    if (!session) throw new Error("Sesión no encontrada");
     const item = session.items.find(i => i.id === itemId);
-    if (!item) throw new Error("Item not found");
+    if (!item) throw new Error("Artículo no encontrado");
 
     item.qty = newQuantity;
     recalculateSessionTotals(session);
@@ -258,7 +258,7 @@ export const updateSessionItem = (sessionId: string, itemId: string, newQuantity
 
 export const removeSessionItem = (sessionId: string, itemId: string) => {
     const session = sessions.find(s => s.id === sessionId);
-    if (!session) throw new Error("Session not found");
+    if (!session) throw new Error("Sesión no encontrada");
     session.items = session.items.filter(i => i.id !== itemId);
     recalculateSessionTotals(session);
 };
@@ -271,7 +271,7 @@ export const createProduct = (product: Omit<Product, 'id'>) => {
 };
 export const updateProduct = (productData: Product) => {
     const index = products.findIndex(p => p.id === productData.id);
-    if (index === -1) throw new Error("Product not found");
+    if (index === -1) throw new Error("Producto no encontrado");
     products[index] = { ...products[index], ...productData };
 };
 export const deleteProduct = (id: string) => {
@@ -286,7 +286,7 @@ export const createStation = (station: Omit<Station, 'id'>) => {
 };
 export const updateStation = (stationData: Station) => {
     const index = stations.findIndex(s => s.id === stationData.id);
-    if (index === -1) throw new Error("Station not found");
+    if (index === -1) throw new Error("Estación no encontrada");
     stations[index] = { ...stations[index], ...stationData };
 };
 export const deleteStation = (id: string) => {

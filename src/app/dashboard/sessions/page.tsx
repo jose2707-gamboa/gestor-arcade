@@ -1,4 +1,5 @@
 import { format, formatDistanceToNow, isToday } from "date-fns"
+import { es } from 'date-fns/locale';
 import { PlusCircle, MoreVertical, Edit, Trash2, XCircle, Gamepad2, User } from "lucide-react"
 import Link from "next/link"
 
@@ -34,7 +35,7 @@ function SessionCard({ session }: { session: Session }) {
                     <div>
                         <CardTitle className="font-headline text-xl">{session.station_name}</CardTitle>
                         <CardDescription>
-                            Started {formatDistanceToNow(new Date(session.started_at), { addSuffix: true })}
+                            Iniciada {formatDistanceToNow(new Date(session.started_at), { addSuffix: true, locale: es })}
                         </CardDescription>
                     </div>
                      <DropdownMenu>
@@ -45,18 +46,18 @@ function SessionCard({ session }: { session: Session }) {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                             <DropdownMenuItem asChild>
-                                <Link href={`/dashboard/sessions/${session.id}`}><Edit className="mr-2 h-4 w-4"/> Edit / View</Link>
+                                <Link href={`/dashboard/sessions/${session.id}`}><Edit className="mr-2 h-4 w-4"/> Editar / Ver</Link>
                             </DropdownMenuItem>
                             {session.status === 'ACTIVE' && (
                                 <form action={closeSessionWithId} className="w-full">
                                     <button type="submit" className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 w-full">
-                                        <XCircle className="mr-2 h-4 w-4"/> Close Session
+                                        <XCircle className="mr-2 h-4 w-4"/> Cerrar Sesión
                                     </button>
                                 </form>
                             )}
                             <form action={deleteSessionWithId} className="w-full">
                                 <button type="submit" className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-destructive focus:text-destructive-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 w-full">
-                                    <Trash2 className="mr-2 h-4 w-4" /> Delete
+                                    <Trash2 className="mr-2 h-4 w-4" /> Eliminar
                                 </button>
                             </form>
                         </DropdownMenuContent>
@@ -87,23 +88,23 @@ function NewSessionDialog() {
         <Dialog>
             <DialogTrigger asChild>
                 <Button>
-                    <PlusCircle className="mr-2 h-4 w-4" /> New Session
+                    <PlusCircle className="mr-2 h-4 w-4" /> Nueva Sesión
                 </Button>
             </DialogTrigger>
             <DialogContent>
                 <form action={createSession}>
                     <DialogHeader>
-                        <DialogTitle>Start a New Session</DialogTitle>
+                        <DialogTitle>Iniciar una Nueva Sesión</DialogTitle>
                         <DialogDescription>
-                            Select an available station and enter customer details to begin.
+                            Selecciona una estación disponible e ingresa los detalles del cliente para comenzar.
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                         <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="station_id" className="text-right">Station</Label>
+                            <Label htmlFor="station_id" className="text-right">Estación</Label>
                             <Select name="station_id">
                                 <SelectTrigger className="col-span-3">
-                                    <SelectValue placeholder="Select an available station" />
+                                    <SelectValue placeholder="Selecciona una estación disponible" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {availableStations.map(station => (
@@ -111,18 +112,18 @@ function NewSessionDialog() {
                                             {station.name}
                                         </SelectItem>
                                     ))}
-                                    {availableStations.length === 0 && <p className="p-4 text-sm text-muted-foreground">No available stations.</p>}
+                                    {availableStations.length === 0 && <p className="p-4 text-sm text-muted-foreground">No hay estaciones disponibles.</p>}
                                 </SelectContent>
                             </Select>
                         </div>
                         <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="customer" className="text-right">Customer Name</Label>
-                            <Input id="customer" name="customer" placeholder="Optional" className="col-span-3" />
+                            <Label htmlFor="customer" className="text-right">Nombre del Cliente</Label>
+                            <Input id="customer" name="customer" placeholder="Opcional" className="col-span-3" />
                         </div>
                     </div>
                     <DialogFooter>
-                        <DialogClose asChild><Button type="button" variant="secondary">Cancel</Button></DialogClose>
-                        <Button type="submit">Start Session</Button>
+                        <DialogClose asChild><Button type="button" variant="secondary">Cancelar</Button></DialogClose>
+                        <Button type="submit">Iniciar Sesión</Button>
                     </DialogFooter>
                 </form>
             </DialogContent>
@@ -137,13 +138,13 @@ export default function SessionsPage() {
 
     return (
         <>
-            <PageHeader title="Sessions" description="Manage active and recent gaming sessions.">
+            <PageHeader title="Sesiones" description="Gestiona sesiones de juego activas y recientes.">
                 <NewSessionDialog />
             </PageHeader>
             
             <div className="space-y-8">
                 <div>
-                    <h2 className="text-2xl font-bold font-headline mb-4">Active Sessions ({activeSessions.length})</h2>
+                    <h2 className="text-2xl font-bold font-headline mb-4">Sesiones Activas ({activeSessions.length})</h2>
                     {activeSessions.length > 0 ? (
                         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                             {activeSessions.map(session => (
@@ -153,14 +154,14 @@ export default function SessionsPage() {
                     ) : (
                          <Card className="flex flex-col items-center justify-center p-8 border-dashed">
                              <Gamepad2 className="w-16 h-16 text-muted-foreground mb-4" />
-                            <h3 className="text-xl font-semibold">No Active Sessions</h3>
-                            <p className="text-muted-foreground">Start a new session to get going!</p>
+                            <h3 className="text-xl font-semibold">No Hay Sesiones Activas</h3>
+                            <p className="text-muted-foreground">¡Inicia una nueva sesión para empezar!</p>
                         </Card>
                     )}
                 </div>
 
                 <div>
-                    <h2 className="text-2xl font-bold font-headline mb-4">Today's Closed Sessions ({todayClosedSessions.length})</h2>
+                    <h2 className="text-2xl font-bold font-headline mb-4">Sesiones Cerradas Hoy ({todayClosedSessions.length})</h2>
                      {todayClosedSessions.length > 0 ? (
                         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                             {todayClosedSessions.map(session => (
@@ -168,7 +169,7 @@ export default function SessionsPage() {
                             ))}
                         </div>
                     ) : (
-                        <p className="text-muted-foreground">No sessions have been closed today.</p>
+                        <p className="text-muted-foreground">No se han cerrado sesiones hoy.</p>
                     )}
                 </div>
             </div>

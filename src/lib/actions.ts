@@ -22,7 +22,7 @@ import {
 } from "./definitions";
 
 const sessionSchema = z.object({
-    station_id: z.string().min(1, "Please select a station."),
+    station_id: z.string().min(1, "Por favor selecciona una estación."),
     customer: z.string().optional(),
 });
 
@@ -33,7 +33,6 @@ export async function createSession(formData: FormData) {
     });
 
     if (!validatedFields.success) {
-        // This is a simplified error handling. In a real app, you'd return this to the form.
         console.error(validatedFields.error.flatten().fieldErrors);
         return {
             errors: validatedFields.error.flatten().fieldErrors,
@@ -44,7 +43,7 @@ export async function createSession(formData: FormData) {
         apiCreateSession(validatedFields.data);
     } catch (error) {
         console.error(error)
-        return { message: "Failed to create session." };
+        return { message: "Error al crear la sesión." };
     }
 
     revalidatePath("/dashboard/sessions");
@@ -55,7 +54,7 @@ export async function closeSession(sessionId: string) {
     try {
         apiCloseSession(sessionId);
     } catch (error) {
-        return { message: "Failed to close session." };
+        return { message: "Error al cerrar la sesión." };
     }
     revalidatePath(`/dashboard/sessions/${sessionId}`);
     revalidatePath("/dashboard/sessions");
@@ -67,7 +66,7 @@ export async function deleteSession(sessionId: string) {
     try {
         apiDeleteSession(sessionId);
     } catch (error) {
-        return { message: "Failed to delete session." };
+        return { message: "Error al eliminar la sesión." };
     }
     revalidatePath("/dashboard/sessions");
     revalidatePath("/dashboard");
@@ -75,8 +74,8 @@ export async function deleteSession(sessionId: string) {
 }
 
 const sessionItemSchema = z.object({
-    product_id: z.string().min(1, "Please select a product."),
-    quantity: z.coerce.number().min(1, "Quantity must be at least 1."),
+    product_id: z.string().min(1, "Por favor selecciona un producto."),
+    quantity: z.coerce.number().min(1, "La cantidad debe ser al menos 1."),
 });
 
 export async function addSessionItem(sessionId: string, formData: FormData) {
@@ -95,7 +94,7 @@ export async function addSessionItem(sessionId: string, formData: FormData) {
     try {
         apiAddSessionItem(sessionId, validatedFields.data.product_id, validatedFields.data.quantity);
     } catch (error) {
-        return { message: "Failed to add item." };
+        return { message: "Error al añadir el artículo." };
     }
     
     revalidatePath(`/dashboard/sessions/${sessionId}`);
@@ -108,13 +107,13 @@ export async function updateSessionItemQuantity(sessionId: string, itemId: strin
         try {
             apiRemoveSessionItem(sessionId, itemId);
         } catch(error) {
-            return { message: "Failed to remove item." };
+            return { message: "Error al eliminar el artículo." };
         }
     } else {
         try {
             apiUpdateSessionItem(sessionId, itemId, newQuantity);
         } catch(error) {
-            return { message: "Failed to update item quantity." };
+            return { message: "Error al actualizar la cantidad del artículo." };
         }
     }
     revalidatePath(`/dashboard/sessions/${sessionId}`);
@@ -126,7 +125,7 @@ export async function removeSessionItem(sessionId: string, itemId: string) {
     try {
         apiRemoveSessionItem(sessionId, itemId);
     } catch (error) {
-        return { message: "Failed to remove item." };
+        return { message: "Error al eliminar el artículo." };
     }
     revalidatePath(`/dashboard/sessions/${sessionId}`);
     revalidatePath("/dashboard");
@@ -135,9 +134,9 @@ export async function removeSessionItem(sessionId: string, itemId: string) {
 
 const productSchema = z.object({
     id: z.string().optional(),
-    name: z.string().min(1, "Name is required."),
+    name: z.string().min(1, "El nombre es requerido."),
     kind: z.enum(["time", "snack", "drink"]),
-    price: z.coerce.number().positive("Price must be positive."),
+    price: z.coerce.number().positive("El precio debe ser positivo."),
     active: z.coerce.boolean(),
 });
 
@@ -164,7 +163,7 @@ export async function createOrUpdateProduct(formData: FormData) {
             apiCreateProduct(validatedFields.data as Omit<Product, 'id'>);
         }
     } catch (error) {
-        return { message: "Failed to save product." };
+        return { message: "Error al guardar el producto." };
     }
     
     revalidatePath("/dashboard/management");
@@ -174,7 +173,7 @@ export async function deleteProduct(productId: string) {
     try {
         apiDeleteProduct(productId);
     } catch (error) {
-        return { message: "Failed to delete product." };
+        return { message: "Error al eliminar el producto." };
     }
     revalidatePath("/dashboard/management");
 }
@@ -182,7 +181,7 @@ export async function deleteProduct(productId: string) {
 
 const stationSchema = z.object({
     id: z.string().optional(),
-    name: z.string().min(1, "Name is required."),
+    name: z.string().min(1, "El nombre es requerido."),
     type: z.enum(["xbox_s", "xbox_x", "pc"]),
     active: z.coerce.boolean(),
 });
@@ -210,7 +209,7 @@ export async function createOrUpdateStation(formData: FormData) {
             apiCreateStation(validatedFields.data as Omit<Station, 'id'>);
         }
     } catch(error) {
-        return { message: "Failed to save station." };
+        return { message: "Error al guardar la estación." };
     }
 
     revalidatePath("/dashboard/management");
@@ -220,7 +219,7 @@ export async function deleteStation(stationId: string) {
     try {
         apiDeleteStation(stationId);
     } catch (error) {
-        return { message: "Failed to delete station." };
+        return { message: "Error al eliminar la estación." };
     }
     revalidatePath("/dashboard/management");
 }
@@ -229,7 +228,7 @@ export async function toggleTwoForOnePromotion(active: boolean) {
     try {
         apiTogglePromotion("two_for_one", active);
     } catch (error) {
-        return { message: "Failed to update promotion." };
+        return { message: "Error al actualizar la promoción." };
     }
     revalidatePath("/dashboard/management");
 }

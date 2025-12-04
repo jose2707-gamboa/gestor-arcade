@@ -41,42 +41,42 @@ function ProductForm({ product, children }: { product?: Product, children: React
             <DialogContent>
                 <form action={createOrUpdateProduct}>
                     <DialogHeader>
-                        <DialogTitle>{product ? "Edit Product" : "Create Product"}</DialogTitle>
+                        <DialogTitle>{product ? "Editar Producto" : "Crear Producto"}</DialogTitle>
                         <DialogDescription>
-                            {product ? "Update the details of this product." : "Add a new product to your inventory."}
+                            {product ? "Actualiza los detalles de este producto." : "Añade un nuevo producto a tu inventario."}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                         {product && <input type="hidden" name="id" value={product.id} />}
                         <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="name" className="text-right">Name</Label>
+                            <Label htmlFor="name" className="text-right">Nombre</Label>
                             <Input id="name" name="name" defaultValue={product?.name} className="col-span-3" />
                         </div>
                         <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="kind" className="text-right">Kind</Label>
+                            <Label htmlFor="kind" className="text-right">Tipo</Label>
                             <Select name="kind" defaultValue={product?.kind}>
                                 <SelectTrigger className="col-span-3">
-                                    <SelectValue placeholder="Select a kind" />
+                                    <SelectValue placeholder="Selecciona un tipo" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="time">Time</SelectItem>
+                                    <SelectItem value="time">Tiempo</SelectItem>
                                     <SelectItem value="snack">Snack</SelectItem>
-                                    <SelectItem value="drink">Drink</SelectItem>
+                                    <SelectItem value="drink">Bebida</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>
                         <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="price" className="text-right">Price</Label>
+                            <Label htmlFor="price" className="text-right">Precio</Label>
                             <Input id="price" name="price" type="number" step="0.01" defaultValue={product?.price} className="col-span-3" />
                         </div>
                         <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="active" className="text-right">Active</Label>
+                            <Label htmlFor="active" className="text-right">Activo</Label>
                             <Switch id="active" name="active" defaultChecked={product?.active ?? true} />
                         </div>
                     </div>
                     <DialogFooter>
-                        <DialogClose asChild><Button type="button" variant="secondary">Cancel</Button></DialogClose>
-                        <Button type="submit">Save</Button>
+                        <DialogClose asChild><Button type="button" variant="secondary">Cancelar</Button></DialogClose>
+                        <Button type="submit">Guardar</Button>
                     </DialogFooter>
                 </form>
             </DialogContent>
@@ -91,22 +91,22 @@ function StationForm({ station, children }: { station?: Station, children: React
             <DialogContent>
                 <form action={createOrUpdateStation}>
                     <DialogHeader>
-                        <DialogTitle>{station ? "Edit Station" : "Create Station"}</DialogTitle>
+                        <DialogTitle>{station ? "Editar Estación" : "Crear Estación"}</DialogTitle>
                         <DialogDescription>
-                            {station ? "Update the details of this station." : "Add a new station to your arcade."}
+                            {station ? "Actualiza los detalles de esta estación." : "Añade una nueva estación a tu arcade."}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                         {station && <input type="hidden" name="id" value={station.id} />}
                         <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="name" className="text-right">Name</Label>
+                            <Label htmlFor="name" className="text-right">Nombre</Label>
                             <Input id="name" name="name" defaultValue={station?.name} className="col-span-3" />
                         </div>
                         <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="type" className="text-right">Type</Label>
+                            <Label htmlFor="type" className="text-right">Tipo</Label>
                             <Select name="type" defaultValue={station?.type}>
                                 <SelectTrigger className="col-span-3">
-                                    <SelectValue placeholder="Select a type" />
+                                    <SelectValue placeholder="Selecciona un tipo" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="xbox_s">Xbox Series S</SelectItem>
@@ -116,13 +116,13 @@ function StationForm({ station, children }: { station?: Station, children: React
                             </Select>
                         </div>
                         <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="active" className="text-right">Active</Label>
+                            <Label htmlFor="active" className="text-right">Activa</Label>
                             <Switch id="active" name="active" defaultChecked={station?.active ?? true} />
                         </div>
                     </div>
                     <DialogFooter>
-                        <DialogClose asChild><Button type="button" variant="secondary">Cancel</Button></DialogClose>
-                        <Button type="submit">Save</Button>
+                        <DialogClose asChild><Button type="button" variant="secondary">Cancelar</Button></DialogClose>
+                        <Button type="submit">Guardar</Button>
                     </DialogFooter>
                 </form>
             </DialogContent>
@@ -137,14 +137,14 @@ function DeleteDialog({ id, action, type, children }: { id: string, action: (id:
             <DialogContent>
                 <form action={() => action(id)}>
                     <DialogHeader>
-                        <DialogTitle>Are you sure?</DialogTitle>
+                        <DialogTitle>¿Estás seguro?</DialogTitle>
                         <DialogDescription>
-                            This action cannot be undone. This will permanently delete the {type}.
+                            Esta acción no se puede deshacer. Esto eliminará permanentemente el {type}.
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
-                        <DialogClose asChild><Button type="button" variant="secondary">Cancel</Button></DialogClose>
-                        <Button type="submit" variant="destructive">Delete</Button>
+                        <DialogClose asChild><Button type="button" variant="secondary">Cancelar</Button></DialogClose>
+                        <Button type="submit" variant="destructive">Eliminar</Button>
                     </DialogFooter>
                 </form>
             </DialogContent>
@@ -161,9 +161,9 @@ function PromotionsTab() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>2x1 Time Promotion</CardTitle>
+                <CardTitle>Promoción 2x1 en Tiempo</CardTitle>
                 <CardDescription>
-                    Enable or disable the "2 for 1" promotion on time products, active on Tuesdays and Thursdays.
+                    Activa o desactiva la promoción "2 por 1" en productos de tiempo, activa los martes y jueves.
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -174,9 +174,9 @@ function PromotionsTab() {
                     <div className="flex items-center space-x-4">
                         <Switch name="active" id="promo-active" defaultChecked={twoForOne.active} />
                         <Label htmlFor="promo-active" className="flex-grow">
-                            {twoForOne.active ? 'Promotion is Active' : 'Promotion is Inactive'}
+                            {twoForOne.active ? 'Promoción Activa' : 'Promoción Inactiva'}
                         </Label>
-                        <Button type="submit">Save Changes</Button>
+                        <Button type="submit">Guardar Cambios</Button>
                     </div>
                 </form>
             </CardContent>
@@ -190,22 +190,22 @@ export default function ManagementPage() {
 
     return (
         <>
-            <PageHeader title="Management" description="Manage products, stations, and promotions." />
+            <PageHeader title="Gestión" description="Gestiona productos, estaciones y promociones." />
             <Tabs defaultValue="products" className="space-y-4">
                 <TabsList>
-                    <TabsTrigger value="products"><Package className="mr-2 h-4 w-4"/>Products</TabsTrigger>
-                    <TabsTrigger value="stations"><Gamepad2 className="mr-2 h-4 w-4"/>Stations</TabsTrigger>
-                    <TabsTrigger value="promotions"><Percent className="mr-2 h-4 w-4"/>Promotions</TabsTrigger>
+                    <TabsTrigger value="products"><Package className="mr-2 h-4 w-4"/>Productos</TabsTrigger>
+                    <TabsTrigger value="stations"><Gamepad2 className="mr-2 h-4 w-4"/>Estaciones</TabsTrigger>
+                    <TabsTrigger value="promotions"><Percent className="mr-2 h-4 w-4"/>Promociones</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="products">
                     <Card>
                         <CardHeader>
-                            <CardTitle>Products</CardTitle>
-                            <CardDescription>Manage your inventory of time, snacks, and drinks.</CardDescription>
+                            <CardTitle>Productos</CardTitle>
+                            <CardDescription>Gestiona tu inventario de tiempo, snacks y bebidas.</CardDescription>
                             <div className="flex justify-end">
                                 <ProductForm>
-                                    <Button><PlusCircle className="mr-2 h-4 w-4" /> Add Product</Button>
+                                    <Button><PlusCircle className="mr-2 h-4 w-4" /> Añadir Producto</Button>
                                 </ProductForm>
                             </div>
                         </CardHeader>
@@ -213,25 +213,25 @@ export default function ManagementPage() {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead>Name</TableHead>
-                                        <TableHead>Kind</TableHead>
-                                        <TableHead>Price</TableHead>
-                                        <TableHead>Status</TableHead>
-                                        <TableHead className="text-right">Actions</TableHead>
+                                        <TableHead>Nombre</TableHead>
+                                        <TableHead>Tipo</TableHead>
+                                        <TableHead>Precio</TableHead>
+                                        <TableHead>Estado</TableHead>
+                                        <TableHead className="text-right">Acciones</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
                                     {products.map(product => (
                                         <TableRow key={product.id}>
                                             <TableCell className="font-medium">{product.name}</TableCell>
-                                            <TableCell><Badge variant="secondary" className="capitalize">{product.kind}</Badge></TableCell>
+                                            <TableCell><Badge variant="secondary" className="capitalize">{product.kind === 'time' ? 'Tiempo' : product.kind === 'snack' ? 'Snack' : 'Bebida'}</Badge></TableCell>
                                             <TableCell>${product.price.toFixed(2)}</TableCell>
-                                            <TableCell><Badge variant={product.active ? 'default' : 'destructive'}>{product.active ? 'Active' : 'Inactive'}</Badge></TableCell>
+                                            <TableCell><Badge variant={product.active ? 'default' : 'destructive'}>{product.active ? 'Activo' : 'Inactivo'}</Badge></TableCell>
                                             <TableCell className="text-right">
                                                 <ProductForm product={product}>
                                                     <Button variant="ghost" size="icon"><Edit className="h-4 w-4" /></Button>
                                                 </ProductForm>
-                                                <DeleteDialog id={product.id} action={deleteProduct} type="product">
+                                                <DeleteDialog id={product.id} action={deleteProduct} type="producto">
                                                      <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive"><Trash className="h-4 w-4" /></Button>
                                                 </DeleteDialog>
                                             </TableCell>
@@ -246,11 +246,11 @@ export default function ManagementPage() {
                 <TabsContent value="stations">
                     <Card>
                          <CardHeader>
-                            <CardTitle>Stations</CardTitle>
-                            <CardDescription>Manage your gaming stations.</CardDescription>
+                            <CardTitle>Estaciones</CardTitle>
+                            <CardDescription>Gestiona tus estaciones de juego.</CardDescription>
                             <div className="flex justify-end">
                                 <StationForm>
-                                    <Button><PlusCircle className="mr-2 h-4 w-4" /> Add Station</Button>
+                                    <Button><PlusCircle className="mr-2 h-4 w-4" /> Añadir Estación</Button>
                                 </StationForm>
                             </div>
                         </CardHeader>
@@ -258,10 +258,10 @@ export default function ManagementPage() {
                              <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead>Name</TableHead>
-                                        <TableHead>Type</TableHead>
-                                        <TableHead>Status</TableHead>
-                                        <TableHead className="text-right">Actions</TableHead>
+                                        <TableHead>Nombre</TableHead>
+                                        <TableHead>Tipo</TableHead>
+                                        <TableHead>Estado</TableHead>
+                                        <TableHead className="text-right">Acciones</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -269,12 +269,12 @@ export default function ManagementPage() {
                                         <TableRow key={station.id}>
                                             <TableCell className="font-medium">{station.name}</TableCell>
                                             <TableCell><Badge variant="secondary" className="uppercase">{station.type.replace('_', ' ')}</Badge></TableCell>
-                                            <TableCell><Badge variant={station.active ? 'default' : 'destructive'}>{station.active ? 'Active' : 'Inactive'}</Badge></TableCell>
+                                            <TableCell><Badge variant={station.active ? 'default' : 'destructive'}>{station.active ? 'Activa' : 'Inactiva'}</Badge></TableCell>
                                             <TableCell className="text-right">
                                                 <StationForm station={station}>
                                                     <Button variant="ghost" size="icon"><Edit className="h-4 w-4" /></Button>
                                                 </StationForm>
-                                                <DeleteDialog id={station.id} action={deleteStation} type="station">
+                                                <DeleteDialog id={station.id} action={deleteStation} type="estación">
                                                      <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive"><Trash className="h-4 w-4" /></Button>
                                                 </DeleteDialog>
                                             </TableCell>

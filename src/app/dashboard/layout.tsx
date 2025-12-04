@@ -28,9 +28,9 @@ import {
 import { useIsMobile } from "@/hooks/use-mobile"
 
 const navItems = [
-  { href: "/dashboard/sessions", icon: Gamepad2, label: "Sessions" },
-  { href: "/dashboard/management", icon: Package, label: "Management" },
-  { href: "/dashboard/reports", icon: LineChart, label: "Reports" },
+  { href: "/dashboard/sessions", icon: Gamepad2, label: "Sesiones" },
+  { href: "/dashboard/management", icon: Package, label: "Gestión" },
+  { href: "/dashboard/reports", icon: LineChart, label: "Reportes" },
 ]
 
 export default function DashboardLayout({
@@ -51,7 +51,7 @@ export default function DashboardLayout({
                 <Gamepad2 className="h-6 w-6 text-primary" />
               </div>
               <span className="font-bold text-lg font-headline text-primary-foreground group-data-[collapsible=icon]:hidden">
-                Arcade Manager
+                Gestor de Arcade
               </span>
             </div>
           </SidebarHeader>
@@ -85,12 +85,12 @@ export default function DashboardLayout({
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent side="right" align="start">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
                   <Link href="/">
                     <LogOut className="mr-2 h-4 w-4" />
-                    <span>Log out</span>
+                    <span>Cerrar sesión</span>
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -105,7 +105,7 @@ export default function DashboardLayout({
               <div className="flex items-center gap-2">
                 <Gamepad2 className="h-6 w-6 text-primary" />
                 <span className="font-bold text-lg font-headline">
-                  Arcade Manager
+                  Gestor de Arcade
                 </span>
               </div>
             </div>
